@@ -7,7 +7,7 @@ Mount the engine anywhere:
 mount Wurk::Engine => "/wurk"
 ```
 
-The precompiled React SPA ships inside the gem, so consumers never run Node. It uses SSE for live updates and shows queues, retries, scheduled, dead, batches, limiters, periodic jobs, and throughput/failure charts.
+The precompiled SolidJS SPA ships inside the gem, so consumers never run Node. It uses SSE for live updates and shows queues, retries, scheduled, dead, batches, limiters, periodic jobs, and throughput/failure charts.
 
 ## Securing it
 

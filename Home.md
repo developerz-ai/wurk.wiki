@@ -1,6 +1,8 @@
 # Wurk
 
-**A 100% drop-in replacement for Sidekiq + Sidekiq Pro + Sidekiq Enterprise. Free forever. Faster.**
+**A 100% drop-in replacement for Sidekiq + Sidekiq Pro + Sidekiq Enterprise. Free forever — Pro and Enterprise parity in one gem, no license check.**
+
+On throughput Wurk is not ahead of stock Sidekiq: measured at **0.87×–1.02×** depending on workload (parity on CPU- and IO-bound jobs, behind on noop and boot). What the fork-based swarm buys is copy-on-write memory and one supervisor for multi-core, not raw speed — numbers and method in [docs/benchmarks.md](https://github.com/developerz-ai/wurk/blob/main/docs/benchmarks.md).
 
 Wurk is wire-compatible with Sidekiq — same Redis keys, same job JSON, same Ruby DSL. Swap one line in your `Gemfile` and your existing jobs, batches, limiters, cron entries, and live Redis data keep working untouched. The Pro and Enterprise feature sets ship in the same free gem, with no license check and no tiers.
 
@@ -30,7 +32,7 @@ Everything below is in the one free gem. The "Sidekiq tier" column shows what yo
 | **Limiters** | Concurrent, bucket, window, leaky, and points rate limiters | Enterprise |
 | **Periodic** | Cron jobs, leader-elected so each tick fires exactly once across the cluster | Enterprise |
 | **Encryption** | AES-256-GCM job-argument encryption with zero-downtime key rotation | Enterprise |
-| **Dashboard** | Mountable Rails engine, precompiled React SPA (no Node), live SSE, charts | OSS + Pro/Ent |
+| **Dashboard** | Mountable Rails engine, precompiled SolidJS SPA (no Node), live SSE, charts | OSS + Pro/Ent |
 
 ## Requirements
 

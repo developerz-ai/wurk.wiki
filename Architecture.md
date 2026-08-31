@@ -14,7 +14,7 @@ Each class has one reason to change.
 | **Processor** | Pops the private list, runs the middleware chain, invokes `perform` |
 | **Client** | Enqueue, Lua bulk path, Redis-outage local buffer |
 | **Middleware** | Client + server chains (the Sidekiq contract) |
-| **Web** | Rack app serving the precompiled React SPA + JSON APIs |
+| **Web** | Rack app serving the precompiled SolidJS SPA + JSON APIs |
 | **RedisPool** | Per-process pool over redis-client |
 
 The default fetcher is **reliable**: an atomic `BLMOVE` moves a job from the main queue to a per-process private list, so a `SIGKILL`'d worker never loses in-flight jobs — they're reclaimed on the next boot.
@@ -35,7 +35,7 @@ This is why **a Redis socket is never shared across a fork** — parent sockets 
 | Signal | Target | Effect |
 |---|---|---|
 | `SIGTERM` / `SIGINT` | parent | Graceful drain; relayed to children; in-flight finishes to `shutdown_timeout`, then exit |
-| `SIGTSTP` | parent | Pause fetch globally; in-flight continues; `SIGCONT` resumes |
+| `SIGTSTP` | parent | Quiet globally: relayed to children, each stops fetching; in-flight continues. **One-way — there is no resume**; send `SIGTERM` to shut down |
 | `SIGUSR1` | parent | Rolling restart: fork a replacement, wait for heartbeat, `SIGTERM` the old slot, repeat |
 | `SIGUSR2` | child | Reopen log files (logrotate) |
 | `SIGKILL` | any | Safe — private-list entries stay in Redis and are reclaimed on next boot |
